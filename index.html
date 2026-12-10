@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#18241f" />
+    <meta name="description" content="CampusConnect helps students discover campus events, find study groups, and share useful resources." />
+    <title>CampusConnect — find your people</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top" aria-label="CampusConnect home">
+          <span class="brand-mark" aria-hidden="true">c<span>.</span></span>
+          <span>Campus<span>Connect</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link is-current" href="#events">Events</a>
+          <a class="nav-link" href="#groups">Study groups</a>
+          <a class="nav-link" href="#resources">Resources</a>
+        </nav>
+        <div class="header-actions">
+          <span class="campus-label"><i aria-hidden="true"></i> Your campus</span>
+          <button class="button button-small button-outline" type="button" data-open-host>Host an event <span aria-hidden="true">＋</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS, A LITTLE CLOSER</p>
+            <h1 id="hero-title">Find your<br />next <span>good thing.</span></h1>
+            <p class="hero-description">Meet up, make progress, try something new. The people and plans that make campus feel like yours start here.</p>
+            <form class="search-box" id="search-form" role="search">
+              <label class="sr-only" for="search-input">Search campus events</label>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search-input" name="q" type="search" placeholder="Search events, topics, places…" autocomplete="off" />
+              <button class="search-submit" type="submit">Find something <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="hero-trending"><span>TRY SEARCHING</span><button type="button" data-search-term="design">design</button><button type="button" data-search-term="study">study</button><button type="button" data-search-term="music">music</button></div>
+          </div>
+          <div class="hero-visual" aria-label="Featured campus event">
+            <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+            <div class="hero-stamp">SHOW UP<br /><b>AS YOU ARE</b><span>✳</span></div>
+            <article class="feature-card" id="featured-event"></article>
+            <div class="hero-float float-top"><span class="float-symbol">✦</span><span><b>Find your people</b><small>One plan at a time</small></span></div>
+            <div class="hero-float float-bottom"><span class="float-symbol float-green">↗</span><span><b>Good things happen here</b><small>Made for campus life</small></span></div>
+            <span class="hero-coordinate">CAMPUSCONNECT <b>/</b> 001</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="CampusConnect features">
+        <div class="wrap trust-inner"><span class="trust-lead">Less scrolling. More showing up.</span><span><b>01</b> Find events</span><span><b>02</b> Bring a friend</span><span><b>03</b> Find your study crew</span><span class="demo-note"><i></i> SAMPLE CAMPUS DATA</span></div>
+      </section>
+
+      <section class="section wrap events-section" id="events" aria-labelledby="events-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">01 <span>/</span> ON THE CALENDAR</p><h2 id="events-title">Make a plan.<br /><span>Make it count.</span></h2></div>
+          <p class="section-copy">Workshops, study sessions, and little reasons to leave your room. Pick a plan that feels like you.</p>
+        </div>
+        <div class="event-toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter events">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Everything <span class="filter-count" data-count="all">0</span></button>
+            <button class="filter-chip" type="button" data-filter="social" aria-pressed="false">Social</button>
+            <button class="filter-chip" type="button" data-filter="workshop" aria-pressed="false">Workshops</button>
+            <button class="filter-chip" type="button" data-filter="study" aria-pressed="false">Study</button>
+            <button class="filter-chip" type="button" data-filter="club" aria-pressed="false">Clubs</button>
+            <button class="filter-chip filter-going" type="button" data-filter="going" aria-pressed="false"><span aria-hidden="true">✓</span> I’m going <span class="filter-count" data-count="going">0</span></button>
+          </div>
+          <label class="sort-select"><span class="sr-only">Sort events</span><select id="sort-select"><option value="soonest">Soonest</option><option value="popular">Most popular</option></select><span aria-hidden="true">⌄</span></label>
+        </div>
+        <div class="events-grid" id="events-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-spark" aria-hidden="true">✳</span><h3>No plans found. Yet.</h3><p>Try another search or choose a different filter. There’s always something around the corner.</p><button class="button button-dark" type="button" data-reset-events>Show all events <span aria-hidden="true">↗</span></button></div>
+        <p class="section-footnote"><span aria-hidden="true">✳</span> Event details are examples for this demo. RSVP changes are saved in this browser.</p>
+      </section>
+
+      <section class="groups-section" id="groups" aria-labelledby="groups-title">
+        <div class="wrap groups-layout">
+          <div class="groups-intro"><p class="section-kicker">02 <span>/</span> BETTER TOGETHER</p><h2 id="groups-title">Find your<br /><span>study people.</span></h2><p>Same course, same goal, different brains. A small study group can make the hard bits feel a lot more doable.</p><a class="arrow-link" href="#group-list">Explore study groups <span aria-hidden="true">↘</span></a><div class="group-doodle" aria-hidden="true">✳</div></div>
+          <div class="group-list" id="group-list"></div>
+        </div>
+      </section>
+
+      <section class="section wrap resources-section" id="resources" aria-labelledby="resources-title">
+        <div class="resources-heading"><div><p class="section-kicker">03 <span>/</span> PASS IT ON</p><h2 id="resources-title">Good resources<br /><span>travel far.</span></h2></div><p class="section-copy">The useful notes, checklists, and explainers someone wished they had last semester. Take one, leave one.</p></div>
+        <div class="resource-grid" id="resource-grid"></div>
+      </section>
+
+      <section class="host-banner"><div class="wrap host-banner-inner"><div class="banner-art" aria-hidden="true"><span>✳</span><i></i><b></b></div><div><p class="eyebrow">YOUR IDEA COULD BE SOMEONE’S FAVORITE PLAN</p><h2>Got a good thing<br />in the works?</h2><p>Start small. Invite a few people. See what happens.</p><button class="button button-lime" type="button" data-open-host>Put it on the calendar <span aria-hidden="true">↗</span></button></div></div></section>
+    </main>
+
+    <footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">c<span>.</span></span><span>Campus<span>Connect</span></span></a><span>Made for the people who make campus feel like home.</span><div class="footer-meta"><span><i></i> DEMO MODE</span><span>© <b data-year>2026</b></span></div></div></footer>
+
+    <dialog class="modal event-modal" id="event-modal" aria-labelledby="event-modal-title"><button class="modal-close" type="button" data-close-modal aria-label="Close event details">×</button><div class="modal-art" id="modal-art"></div><div class="modal-content"><p class="modal-kicker" id="modal-kicker"></p><h2 id="event-modal-title"></h2><p class="modal-description" id="modal-description"></p><div class="modal-details" id="modal-details"></div><div class="modal-host"><span class="host-avatar" id="host-avatar"></span><span><small>HOSTED BY</small><b id="modal-host"></b></span><span class="modal-attendees" id="modal-attendees"></span></div><button class="button button-dark modal-rsvp" type="button" id="modal-rsvp">RSVP <span aria-hidden="true">↗</span></button><p class="local-save-note">Demo mode: your RSVP is saved on this device.</p></div></dialog>
+
+    <dialog class="modal host-modal" id="host-modal" aria-labelledby="host-modal-title"><button class="modal-close" type="button" data-close-host aria-label="Close event form">×</button><div class="host-modal-header"><p class="modal-kicker">MAKE A LITTLE ROOM FOR SOMETHING GOOD</p><h2 id="host-modal-title">Put it on<br /><span>the calendar.</span></h2><p>Share the basics. You can edit the details before posting.</p></div><form id="host-form" class="host-form">
+      <label class="form-field">Event name<input name="title" required maxlength="64" placeholder="e.g. Friday co-study" /></label>
+      <div class="form-row"><label class="form-field">What kind?<select name="category" required><option value="social">Social</option><option value="workshop">Workshop</option><option value="study">Study</option><option value="club">Club</option></select></label><label class="form-field">Where?<input name="location" required maxlength="56" placeholder="Library, room 2B…" /></label></div>
+      <div class="form-row"><label class="form-field">Date<input name="date" type="date" required /></label><label class="form-field">Start time<input name="time" type="time" required /></label></div>
+      <label class="form-field">A little more about it<textarea name="description" rows="3" maxlength="240" placeholder="What should people know before they show up?"></textarea></label>
+      <button class="button button-dark form-submit" type="submit">Save event <span aria-hidden="true">↗</span></button><p class="form-hint">Demo mode: this event will appear only in this browser.</p>
+    </form></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
